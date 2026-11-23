@@ -99,4 +99,45 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------- Shop: filters + show more ---------- */
+  const shopGrid = document.getElementById('shopGrid');
+  const shopMoreBtn = document.getElementById('shopMoreBtn');
+  const shopFilters = document.querySelectorAll('.shop-filter');
+
+  if (shopGrid) {
+    const shopCards = Array.from(shopGrid.querySelectorAll('.shop-card'));
+    let currentFilter = 'all';
+    let expanded = false;
+
+    function renderShop() {
+      shopCards.forEach((card, i) => {
+        const matches = currentFilter === 'all' || card.dataset.cat === currentFilter;
+        card.classList.toggle('shop-filtered-out', !matches);
+        const withinInitialLimit = i < 12;
+        card.classList.toggle('shop-card-hidden', matches && currentFilter === 'all' && !expanded && !withinInitialLimit);
+      });
+      if (shopMoreBtn) {
+        shopMoreBtn.style.display = (currentFilter === 'all' && !expanded && shopCards.length > 12) ? '' : 'none';
+      }
+    }
+
+    shopFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        shopFilters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderShop();
+      });
+    });
+
+    if (shopMoreBtn) {
+      shopMoreBtn.addEventListener('click', () => {
+        expanded = true;
+        renderShop();
+      });
+    }
+
+    renderShop();
+  }
+
 });
