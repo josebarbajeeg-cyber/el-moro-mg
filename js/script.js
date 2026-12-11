@@ -109,6 +109,42 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentFilter = 'all';
     let expanded = false;
 
+    function money(n) {
+      return '$' + n.toLocaleString('es-MX') + ' MXN';
+    }
+
+    const genericMsg = {
+      'botas-mujer': 'Hola, me interesa esta bota de dama que vi en el sitio',
+      'botas-hombre': 'Hola, me interesa esta bota de caballero que vi en el sitio',
+      'bolso': 'Hola, me interesa este bolso que vi en el sitio'
+    };
+
+    function populateProductData() {
+      shopCards.forEach(card => {
+        const id = card.dataset.id;
+        const data = (typeof PRODUCTS !== 'undefined') ? PRODUCTS[id] : null;
+        const infoEl = card.querySelector('.shop-card-info');
+        const ctaEl = card.querySelector('.shop-card-cta');
+        if (!ctaEl) return;
+
+        let msg = genericMsg[card.dataset.cat] || 'Hola, me interesa este producto que vi en el sitio';
+
+        if (data && infoEl) {
+          infoEl.innerHTML = `
+            <div class="shop-card-brand">${data.brand} ${data.model}</div>
+            <div class="shop-card-color">${data.color}</div>
+            <div class="shop-card-price">${money(data.price)}</div>
+            <div class="shop-card-sizes"><b>Tallas:</b> ${data.sizes.join(', ')}</div>
+          `;
+          msg = `Hola, me interesa esta bota ${data.brand} ${data.model} (${data.color}), ${money(data.price)}. ¿Tienen disponibilidad?`;
+        }
+
+        ctaEl.href = `https://wa.me/524871016212?text=${encodeURIComponent(msg)}`;
+      });
+    }
+
+    populateProductData();
+
     function renderShop() {
       shopCards.forEach((card, i) => {
         const matches = currentFilter === 'all' || card.dataset.cat === currentFilter;
