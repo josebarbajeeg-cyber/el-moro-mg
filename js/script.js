@@ -8,6 +8,7 @@
 
   gsap.registerPlugin(ScrollTrigger, Flip);
   ScrollTrigger.config({ ignoreMobileResize: true });
+  gsap.ticker.lagSmoothing(300, 150); // en equipos lentos la entrada salta cuadros en vez de alargarse
   if (quieto) raiz.classList.add('quieto');
 
   /* ---------- Videos: se cargan y corren solo cuando se ven ---------- */
@@ -368,7 +369,7 @@
     gsap.fromTo('.nos-foto', { clipPath: 'inset(18% 24% 18% 24%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.nos-foto', start: 'top 90%', end: 'center 55%', scrub: .5 } });
     gsap.fromTo('.nos-foto img', { scale: 1.3 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.nos-foto', start: 'top 90%', end: 'center 55%', scrub: .5 } });
 
-    gsap.from('.pie-caballo', { yPercent: 45, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.pie', start: 'top 85%', end: 'top 25%', scrub: .5 } });
+    gsap.from('.pie-logo', { yPercent: 25, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.pie', start: 'top 85%', end: 'top 25%', scrub: .5 } });
   }
 
   /* ---------- Entrada: el caballo se borda y luego se acomoda en la cabecera ---------- */
@@ -395,13 +396,14 @@
         scrollTrigger: { trigger: '.hero', start: 0, end: () => fin(), scrub: true, invalidateOnRefresh: true }
       });
     });
-    gsap.to('.hero-pie, .pausa, .avance', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 0, end: '35% top', scrub: true } });
+    gsap.to('.hero-pie, .pausa, .avance, .hero-lema', { opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 0, end: '35% top', scrub: true } });
   }
 
   function entrada() {
     const mascara = $('.trazo-mascara');
     const largo = mascara.getTotalLength();
     gsap.set(mascara, { strokeDasharray: largo, strokeDashoffset: largo });
+    gsap.set('.trazo-lineas', { opacity: 0 });
     gsap.set('.pespunte', { opacity: 1 });
     gsap.set('.hero-pie, .pausa, .avance', { visibility: 'visible' });
 
@@ -409,10 +411,12 @@
       onComplete: () => { gsap.set(paneles, { clearProps: 'clipPath' }); raiz.classList.add('entro'); acomodarLogo(); ScrollTrigger.refresh(); }
     });
     tl.to(mascara, { strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut' })
+      .to('.trazo-lineas', { opacity: 1, duration: .35 }, .95)
       .to('.relleno', { opacity: 1, duration: .5 }, 1.25)
       .to('.pespunte', { opacity: 0, duration: .5 }, 1.4)
       .set('.hero-letras', { opacity: 1 }, 1.15)
       .fromTo('.hero-letras', { clipPath: 'inset(0 50% 0 50%)' }, { clipPath: 'inset(0 0% 0 0%)', duration: .9, ease: 'expo.inOut' }, 1.15);
+    tl.to('.hero-lema', { opacity: 1, duration: .6 }, 1.75);
     if (movil.matches) tl.from('.paneles', { opacity: 0, scale: 1.12, duration: 1.2, ease: 'power3.out' }, 1.3);
     else tl.fromTo(paneles, { clipPath: 'inset(50% 0 50% 0)' }, { clipPath: 'inset(0% 0 0% 0)', duration: 1.2, ease: 'expo.inOut', stagger: { each: .08, from: 'center' } }, 1.25)
       .from(videosHero, { scale: 1.35, duration: 1.6, ease: 'power3.out', stagger: { each: .08, from: 'center' }, clearProps: 'transform' }, 1.4);

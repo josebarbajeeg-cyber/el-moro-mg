@@ -52,8 +52,8 @@ h3{font-size:1.05rem;line-height:1.35;letter-spacing:.14em}
 .cabecera.oculta{transform:translateY(-101%)}
 .cabecera:focus-within{transform:none}
 .marca{display:flex;align-items:center;gap:14px;margin-right:auto;fill:currentColor}
-.marca-caballo{height:48px;width:36.8px}
-.marca-letras{width:132px;height:28.9px}
+.marca-caballo{height:48px;width:36.2px}
+.marca-letras{width:134px;height:29.6px}
 .menu ul{display:flex;gap:clamp(16px,2vw,32px)}
 .menu a{display:block;padding:10px 0;font:500 .78rem/1.3 var(--titulos);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;background:repeating-linear-gradient(90deg,currentColor 0 6px,transparent 6px 10px) 0 calc(100% - 4px)/0 1.5px no-repeat;transition:background-size .45s var(--suave)}
 .menu a:hover,.menu a[aria-current]{background-size:100% 1.5px}
@@ -77,9 +77,10 @@ h3{font-size:1.05rem;line-height:1.35;letter-spacing:.14em}
   .panel:hover{flex-grow:1.75}
   .panel:hover::after{background:rgba(0,0,0,.14)}
 }
-.hero-logo{position:absolute;z-index:2;inset:0 0 auto;height:90%;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:14px;fill:currentColor;pointer-events:none}
-.hero-caballo{height:min(38vh,330px);aspect-ratio:152/198}
-.hero-letras{width:min(66vw,430px);aspect-ratio:288/63}
+.hero-logo{position:absolute;z-index:2;inset:0 0 auto;height:90%;display:flex;justify-content:center;flex-direction:column;align-items:center;--logo:min(80vw,460px,56vh);fill:currentColor;pointer-events:none}
+.hero-caballo{position:relative;left:calc(var(--logo)*.041);width:calc(var(--logo)*.516);aspect-ratio:147/195}
+.hero-letras{width:var(--logo);aspect-ratio:285/63;margin-top:calc(var(--logo)*.007)}
+.hero-lema{width:var(--logo);aspect-ratio:285/18;margin-top:calc(var(--logo)*.053)}
 .hero-logo svg{width:100%;height:100%;overflow:visible}
 .pespunte{fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:4 2.6;opacity:0}
 .hero-pie{position:absolute;z-index:3;inset:auto var(--lado) clamp(28px,5vh,52px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding-right:76px}
@@ -90,7 +91,7 @@ h3{font-size:1.05rem;line-height:1.35;letter-spacing:.14em}
 .avance{display:none}
 .js:not(.entro) .panel{clip-path:inset(50% 0 50% 0)}
 .js .hero-pie,.js .pausa,.js .avance{visibility:hidden}
-.js .relleno,.js .hero-letras{opacity:0}
+.js .relleno,.js .hero-letras,.js .hero-lema{opacity:0}
 .js.en-portada .marca{visibility:hidden}
 
 /* ---------- Marcas ---------- */
@@ -216,8 +217,7 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 
 /* ---------- Pie ---------- */
 .pie{display:flex;flex-direction:column;align-items:center;gap:36px;padding:var(--aire) var(--lado) 48px;background:var(--negro);color:var(--blanco);text-align:center}
-.pie-caballo{height:clamp(150px,22vw,260px);aspect-ratio:152/198;fill:currentColor}
-.pie-letras{width:min(74vw,460px);aspect-ratio:288/63;fill:currentColor;margin-top:-20px}
+.pie-logo{width:min(74vw,400px);aspect-ratio:287/294;fill:currentColor}
 .pie ul{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px}
 .pie li a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .pie li a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -272,8 +272,8 @@ html:not(.js) .redes-texto,.quieto .redes-texto{grid-column:1/-1;margin-top:28px
   .cab-wa span{display:none}
   .cabecera{gap:8px}
   .cab-wa{justify-content:center;width:44px}
-  .marca-caballo{height:42px;width:32.2px}
-  .marca-letras{width:112px;height:24.5px}
+  .marca-caballo{height:42px;width:31.7px}
+  .marca-letras{width:114px;height:25.2px}
 
   .panel{position:absolute;inset:0;opacity:0;transition:opacity .9s}
   .panel.activa{opacity:1}
@@ -281,7 +281,6 @@ html:not(.js) .redes-texto,.quieto .redes-texto{grid-column:1/-1;margin-top:28px
   .js:not(.entro) .panel{clip-path:none}
   .hero::after{height:60%}
   .hero-logo{height:80%}
-  .hero-caballo{height:min(32vh,260px)}
   .hero-pie{flex-direction:column;align-items:stretch;gap:22px;padding:0;bottom:52px}
   .hero h1{font-size:.92rem;padding-right:64px}
   .hero-acciones .btn{flex:1 1 auto;padding:12px 10px;font-size:.72rem;letter-spacing:.05em}
@@ -325,6 +324,6 @@ html:not(.js) .redes-texto,.quieto .redes-texto{grid-column:1/-1;margin-top:28px
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important}
   .js:not(.entro) .panel{clip-path:none}
-  .js .relleno,.js .hero-letras{opacity:1}
+  .js .relleno,.js .hero-letras,.js .hero-lema{opacity:1}
   .js .hero-pie,.js .pausa,.js .avance{visibility:visible}
 }
