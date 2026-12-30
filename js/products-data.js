@@ -1,8 +1,8 @@
 /*
-  Datos de la Tienda. La clave es el número de foto: assets/images/products/product-NN.jpg
+  Datos de la Tienda. La clave es el número de foto (product-NN) y es la "Ref." que se ve en el sitio.
 
-  La numeración que manda la tienda por WhatsApp NO es esta clave (ellos cuentan
-  con el filtro "Botas Dama" activo). Empareja siempre por la captura de pantalla.
+  La lista de precios de diciembre 2026 venía numerada con el filtro de dama puesto, así que
+  esos números NO son estas claves. Pide siempre los datos por "Ref.".
 */
 const PRODUCTS = {
   1:  { brand: "Nokota Horse", model: "Patricia 15",  color: "Vaquero cuioi, pelo blanco", price: 3990, sizes: ["22.5","23","23.5","24","24.5","25","25.5","26.5","27"] },
@@ -38,3 +38,14 @@ const PRODUCTS = {
   42: { brand: "Cuadra",       model: "3F1ERS",       color: "Ternera late",               price: 5690, sizes: ["23.5","24","24.5","25","25.5","26","26.5","27"] },
   46: { brand: "Cuadra",       model: "4Q19RS",       color: "Mikonos late",               price: 7390, sizes: ["23.5","24","24.5","25","25.5","26","26.5","27"] }
 };
+
+/* Productos sin datos todavía: solo tipo y, si se lee en la foto, la marca. */
+const SIN_DATOS = {
+  38: { brand: "Justin" }, 43: { brand: "Cuadra" }, 44: { brand: "Cuadra" },
+  45: { brand: "Cuadra" }, 47: { brand: "Cuadra" }, 48: { brand: "Cuadra" }
+};
+
+const TOTAL_PRODUCTOS = 48;
+const CABALLERO = [34, 35, 36, 37, 38, 39, 40];
+const BOLSOS = [43, 44];
+const CARTERAS = [45, 47, 48];
